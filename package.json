@@ -9,15 +9,27 @@
     "dev": "tsx watch src/api/server.ts",
     "start": "node dist/api/server.js",
     "test:watch": "vitest",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "prepublishOnly": "npm run typecheck && npm run test && npm run build"
   },
-  "keywords": [],
-  "author": "",
+  "keywords": [
+    "indonesia",
+    "bmkg",
+    "krl",
+    "transjakarta",
+    "public-data",
+    "typescript",
+    "rest-api",
+    "gtfs"
+  ],
+  "author": "Fikri Andarlan",
   "license": "MIT",
   "type": "module",
   "dependencies": {
     "@hono/node-server": "^2.1.11",
+    "csv-parse": "^7.0.3",
     "hono": "^4.13.23",
+    "jszip": "^3.10.2",
     "zod": "^4.6.7"
   },
   "devDependencies": {
@@ -32,5 +44,16 @@
   ],
   "engines": {
     "node": ">=22"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/fikriandarlan/62public.git"
+  },
+  "homepage": "https://github.com/fikriandarlan/62public#readme",
+  "bugs": {
+    "url": "https://github.com/fikriandarlan/62public/issues"
+  },
+  "publishConfig": {
+    "access": "public"
   }
 }
