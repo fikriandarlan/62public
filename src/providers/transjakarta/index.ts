@@ -14,6 +14,10 @@ const attribution = {
   publisher: "PT Transportasi Jakarta",
   sourceUrl: URL,
   format: "GTFS Static",
+  copyright: "GTFS Static Transjakarta (c) 2026 PT Transportasi Jakarta",
+  license: "CC-BY-4.0",
+  licenseUrl: "https://creativecommons.org/licenses/by/4.0/",
+  licenseSource: "https://ppid.transjakarta.co.id/informasi/berkala",
   changes: "Normalized to JSON"
 };
 
@@ -177,3 +181,4 @@ export const transjakarta = {
     };
   }
 };
+

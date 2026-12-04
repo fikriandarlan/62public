@@ -1,7 +1,7 @@
 ﻿import { fetchJson } from "../../core/http.js";
 import { MemoryCache } from "../../core/cache.js";
 import { validateData } from "../../core/validation.js";
-import { createResponse } from "../../core/response.js";
+import { createResponse as coreResponse } from "../../core/response.js";
 import { latestSchema, listSchema } from "./schema.js";
 import { normalizeEarthquake } from "./normalizer.js";
 
@@ -68,3 +68,14 @@ export const bmkg = {
     });
   }
 };
+
+function createResponse<T>(source: "BMKG", data: T) {
+  return {
+    ...coreResponse(source, data),
+    attribution: {
+      publisher: "BMKG",
+      sourceUrl: "https://data.bmkg.go.id/gempabumi/",
+      official: true
+    }
+  };
+}

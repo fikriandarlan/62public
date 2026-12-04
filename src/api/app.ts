@@ -1,4 +1,5 @@
-﻿import { Hono } from "hono";
+﻿import { rateLimit } from "./middleware/rate-limit.js";
+import { Hono } from "hono";
 import { cors } from "hono/cors";
 
 import {
@@ -13,6 +14,7 @@ import {
 export const app = new Hono();
 
 app.use("/api/*", cors());
+app.use("/api/*", rateLimit());
 
 app.get("/", c => c.json({
   success: true,
@@ -100,3 +102,4 @@ app.notFound(c => c.json({
     message: "Endpoint not found"
   }
 }, 404));
+

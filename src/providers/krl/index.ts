@@ -13,6 +13,9 @@ const attribution = {
   publisher: "Commute Data API",
   sourceUrl: BASE_URL,
   license: "ODbL-1.0",
+  licenseUrl: "https://opendatacommons.org/licenses/odbl/1-0/",
+  documentationUrl: "https://data.commute.shiorilabs.id/docs",
+  changes: "Selected fields and standardized JSON response",
   official: false
 };
 
@@ -113,3 +116,4 @@ export const krl = {
     };
   }
 };
+

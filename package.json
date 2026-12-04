@@ -40,7 +40,9 @@
   },
   "types": "./dist/index.d.ts",
   "files": [
-    "dist"
+    "dist",
+    "DATA-NOTICES.md",
+    "CHANGELOG.md"
   ],
   "engines": {
     "node": ">=22"
