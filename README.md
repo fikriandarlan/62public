@@ -118,3 +118,39 @@ and licenses. Source attribution must be preserved.
 Fikri Andarlan
 
 https://github.com/fikriandarlan
+
+## Live REST API
+
+Base URL: https://62public.vercel.app
+
+| Method | Endpoint |
+| --- | --- |
+| GET | / |
+| GET | /health |
+| GET | /api/v1/bmkg/earthquakes/latest |
+| GET | /api/v1/bmkg/earthquakes/recent |
+| GET | /api/v1/bmkg/earthquakes/felt |
+| GET | /api/v1/transjakarta/routes |
+| GET | /api/v1/transjakarta/stops |
+| GET | /api/v1/transjakarta/schedules |
+| GET | /api/v1/krl/stations |
+| GET | /api/v1/krl/schedules/SUD |
+
+### Project Status
+
+- NPM release: v0.1.0
+- Automated tests: 21/21 passed on the deployment code
+- Online endpoint smoke tests: 10/10 passed
+- Hosting: Vercel Hobby
+- License: MIT (source code)
+
+### Deployment Limitations
+
+The hosted API is a public MVP demonstration.
+Caching and rate limiting are instance-local.
+Upstream availability and hosting quotas may affect responses.
+Transportation data is not real-time.
+Third-party data remains subject to its respective licensing terms.
+The hosted API includes post-release deployment improvements
+that are not included in the published npm v0.1.0 package.
+
