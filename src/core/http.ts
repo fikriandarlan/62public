@@ -1,4 +1,5 @@
-﻿import { PublicDataError } from "./errors.js";
+import { guardUpstream } from "./upstream-limit.js";
+import { PublicDataError } from "./errors.js";
 
 export interface HttpOptions {
   timeout?: number;
@@ -26,6 +27,7 @@ export async function fetchJson(
 
   for (let attempt = 0; attempt <= retries; attempt++) {
     try {
+      guardUpstream(url);
       const response = await fetch(url, {
         signal: AbortSignal.timeout(timeout),
         headers: {

@@ -1,4 +1,5 @@
-﻿import JSZip from "jszip";
+import { guardUpstream } from "../../core/upstream-limit.js";
+import JSZip from "jszip";
 import { parse } from "csv-parse/sync";
 import { MemoryCache } from "../../core/cache.js";
 import { PublicDataError } from "../../core/errors.js";
@@ -27,6 +28,7 @@ async function loadFeed(): Promise<JSZip> {
   if (pending) return pending;
 
   pending = (async () => {
+    guardUpstream(URL);
     const response = await fetch(URL, {
       signal: AbortSignal.timeout(30000)
     });
@@ -181,4 +183,3 @@ export const transjakarta = {
     };
   }
 };
-
